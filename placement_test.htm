@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Placement Test (A2 to B2)</title>
+<style>
+:root{--bg:#f3f7f8;--card:#fff;--ink:#17262b;--muted:#5b6f76;--line:#d9e3e6;--brand:#0f766e;--onbrand:#fff;--soft:#e6f4f2;--good:#15803d;--warn:#b45309;--bad:#b91c1c;--accent:#f59e0b}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a1d;--card:#16252a;--ink:#e8f0f2;--muted:#9bb0b6;--line:#2a3d43;--brand:#2dd4bf;--onbrand:#06231f;--soft:#12332f;--good:#4ade80;--warn:#fbbf24;--bad:#f87171}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 80px}
+header.hero{background:linear-gradient(135deg,#0f766e,#134e4a);color:#fff;padding:34px 16px 30px;text-align:center}
+header.hero h1{margin:0 0 6px;font-size:1.8rem}
+header.hero p{margin:0;opacity:.9}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0}
+h2{margin:0 0 4px;font-size:1.3rem}
+h3{margin:18px 0 6px;font-size:1.05rem}
+.sub{color:var(--muted);margin:0 0 14px;font-size:.95rem}
+.sec-tag{display:inline-block;background:var(--soft);color:var(--brand);font-weight:700;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+input[type=text],input[type=number],textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:170px;resize:vertical}
+.sticky{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--brand);transition:width .3s}
+.pl{font-size:.85rem;color:var(--muted);margin-bottom:4px;display:flex;justify-content:space-between}
+.q{margin:16px 0 6px;padding-top:14px;border-top:1px dashed var(--line)}
+.q:first-of-type{border-top:0;padding-top:0}
+.qtext{margin:0 0 8px;font-weight:600}
+.num{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:8px;background:var(--brand);color:var(--onbrand);font-size:.8rem;margin-right:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;margin:6px 0;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.opt:hover{border-color:var(--brand)}
+.opt input{margin-top:5px;accent-color:var(--brand)}
+.opt span{font-weight:700;color:var(--brand);min-width:16px}
+.opt:has(input:checked){background:var(--soft);border-color:var(--brand)}
+.passage{background:var(--bg);border-left:4px solid var(--brand);padding:12px 16px;border-radius:8px;margin:8px 0 12px}
+.passage h4{margin:0 0 6px}
+.player{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--soft);padding:12px 14px;border-radius:12px;margin:8px 0 6px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--brand);color:var(--onbrand);border:0;border-radius:10px;padding:10px 18px;font-weight:700}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+.left{font-size:.9rem;color:var(--muted)}
+.aerr{font-size:.85rem;color:var(--bad)}
+.wc{font-size:.85rem;color:var(--muted);margin-top:4px}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:4px 0;font-size:.95rem}
+.chk input{margin-top:5px;accent-color:var(--brand)}
+.submit{text-align:center;margin:26px 0}
+.submit .btn{font-size:1.1rem;padding:14px 34px}
+/* results */
+#results{display:none}
+.skill{border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.skill h3{margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.meter{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 8px}
+.meter i{display:block;height:100%}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.8rem;font-weight:700;color:#fff}
+.t-good{background:var(--good)}.t-warn{background:var(--warn)}.t-bad{background:var(--bad)}
+.focus{background:var(--soft);border-radius:12px;padding:14px 16px;margin:12px 0}
+.tips{margin:6px 0 0;padding-left:20px;font-size:.95rem}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.grid4 label{font-size:.85rem;color:var(--muted);display:block}
+details{margin:10px 0}
+summary{cursor:pointer;font-weight:600;color:var(--brand)}
+.writing-show{white-space:pre-wrap;background:var(--bg);padding:10px 12px;border-radius:8px;font-size:.92rem}
+.small{font-size:.85rem;color:var(--muted)}
+@media print{.sticky,.submit,.noprint,header.hero p{display:none!important}#test{display:none}#results{display:block!important}body{background:#fff;color:#000}.card{border:0}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>English Placement Test</h1>
+  <p>Reading &middot; Listening &middot; Writing &nbsp;|&nbsp; Levels A2 to B2 &nbsp;|&nbsp; 30 questions</p>
+</header>
+
+<div class="wrap">
+<div id="test">
+
+  <div class="card">
+    <h2>Before you start</h2>
+    <p class="sub">This test shows which English skills you should practise more.</p>
+    <label for="sname"><strong>Your name</strong></label>
+    <input type="text" id="sname" placeholder="Write your name here" autocomplete="name">
+    <ul class="tips">
+      <li><strong>Part 1 Listening:</strong> 6 audio clips, 12 questions. You can play each clip <span id="maxplays">2</span> times.</li>
+      <li><strong>Part 2 Reading:</strong> 16 questions.</li>
+      <li><strong>Part 3 Writing:</strong> 2 short writing tasks.</li>
+      <li>Do not use a dictionary or a translator. Choose the best answer for each question.</li>
+      <li>At the end you will get feedback on the skills you should work on more.</li>
+    </ul>
+  </div>
+
+  <div class="sticky">
+    <div class="pl"><span id="plabel">Answered 0 of 28</span><span>Writing tasks are extra</span></div>
+    <div class="bar"><i id="pbar"></i></div>
+  </div>
+
+  <div id="listening"></div>
+  <div id="reading"></div>
+  <div id="writing"></div>
+
+  <div class="submit">
+    <button class="btn" id="submitBtn" type="button">Finish test and see my feedback</button>
+  </div>
+</div>
+
+<div id="results"></div>
+</div>
+
+<script>
+/* ============ SETTINGS ============ */
+const MAX_PLAYS = 2;                                  // how many times a student can play each clip
+const AUDIO_FILES = ["audio1.mp3","audio2.mp3","audio3.mp3","audio4.mp3","audio5.mp3","audio6.mp3"];
+
+/* ============ QUESTION DATA ============ */
+const LISTENING = [
+ {qs:[
+  {lv:"A2",q:"Why did Sara change the restaurant?",o:["The first restaurant is closed this week.","The first restaurant is too expensive.","She does not like Italian food.","The first restaurant is too far away."],a:0},
+  {lv:"A2",q:"What time is the dinner?",o:["7:00","7:30","8:00","8:30"],a:1}]},
+ {qs:[
+  {lv:"A2",q:"Which platform will the Manchester train leave from?",o:["Platform 2","Platform 4","Platform 6","Platform 10"],a:2},
+  {lv:"A2",q:"How late is the Manchester train?",o:["10 minutes","15 minutes","20 minutes","35 minutes"],a:2}]},
+ {qs:[
+  {lv:"B1",q:"Why does Ben want to work from home on Fridays?",o:["His boss asked him to.","He saves travel time and gets less noise.","He wants to see his family more.","The office is closed on Fridays."],a:1},
+  {lv:"B1",q:"What does Mia do now?",o:["She always works at home.","She never works at home.","She works at home only on Wednesdays.","She works at home on Fridays."],a:2}]},
+ {qs:[
+  {lv:"B1",q:"How much do people pay for the first thirty minutes?",o:["Nothing","One euro","Two euros","Five euros"],a:0},
+  {lv:"B1",q:"What worries some shop owners?",o:["The bikes will be stolen.","The app is difficult to use.","They may have fewer customers.","The bike stations will be noisy."],a:2}]},
+ {qs:[
+  {lv:"B2",q:"What did the study find about sleeping late at the weekend?",o:["It completely repairs a week of short sleep.","It does not fully fix the effects of short sleep.","It makes people concentrate better on Monday.","It is better than sleeping eight hours every night."],a:1},
+  {lv:"B2",q:"What do the researchers recommend?",o:["Sleeping as long as possible on Sundays","Taking a nap every afternoon","Going to bed at a similar time every day","Sleeping only five hours a night"],a:2}]},
+ {qs:[
+  {lv:"B2",q:"What changed the bakery's situation?",o:["She lowered her prices.","She stopped competing on price and focused on quality.","She opened a second shop.","She started selling supermarket bread."],a:1},
+  {lv:"B2",q:"What would she do differently if she started again?",o:["Choose a different business","Work even longer hours","Use cheaper flour","Ask for help earlier"],a:3}]}
+];
+
+const BLANKS = {
+ intro:"Choose the best word or phrase to complete each sentence.",
+ qs:[
+  {lv:"A2",q:"I usually ____ to work by bus because I don't have a car.",o:["go","goes","going","went"],a:0},
+  {lv:"A2",q:"She has lived in Madrid ____ 2019.",o:["for","since","from","during"],a:1},
+  {lv:"B1",q:"If it rains tomorrow, we ____ the picnic.",o:["would cancel","cancelled","will cancel","are cancel"],a:2},
+  {lv:"B1",q:"The manager asked me ____ the report by Friday.",o:["finish","to finish","finishing","that I finish"],a:1},
+  {lv:"B2",q:"He didn't get the job ____ his excellent qualifications.",o:["although","because of","despite","however"],a:2},
+  {lv:"B2",q:"By the time we arrived, the film ____.",o:["already started","has already started","was already starting","had already started"],a:3}]
+};
+
+const PASSAGES = [
+ {title:"Notice from the school",text:"Hello everyone,\n\nThe school library will be closed next Monday because workers are painting the walls. It will open again on Tuesday at 9:00. During the closure, you can return books in the box outside the main door. If you need a book for your homework, please ask your teacher before Friday.\n\nThank you,\nMrs Davies",
+  qs:[
+   {lv:"A2",q:"Why will the library be closed?",o:["There is a holiday.","Workers are painting it.","The teachers have a meeting.","Mrs Davies is ill."],a:1},
+   {lv:"A2",q:"Where can students return books while the library is closed?",o:["In the box outside the main door","At the teacher's desk","At Mrs Davies's house","In the school office"],a:0},
+   {lv:"A2",q:"When will the library open again?",o:["Monday at 9:00","Tuesday at 9:00","Friday at 9:00","Tuesday at 19:00"],a:1}]},
+ {title:"Greenfield's Saturday Market",text:"Greenfield's Saturday Market began in 1985 with just six stalls. Today it has more than eighty, selling everything from fresh vegetables to handmade jewellery. Many visitors say the main attraction is not the food but the atmosphere: musicians play in the square, and neighbours stop to chat.\n\nHowever, the market nearly closed in 2020, when the council wanted to use the square as a car park. Local residents signed a petition with 4,000 names, and the council changed its decision. Now the market is stronger than ever, and the council is planning to extend it to Sundays during the summer.",
+  qs:[
+   {lv:"B1",q:"How many stalls does the market have now?",o:["Six","About fifty","More than eighty","About four thousand"],a:2},
+   {lv:"B1",q:"According to many visitors, what is the best thing about the market?",o:["The cheap prices","The atmosphere","The handmade jewellery","The car park"],a:1},
+   {lv:"B1",q:"Why did the council change its decision in 2020?",o:["The market lost money.","The musicians complained.","Residents signed a petition.","A new car park was built."],a:2}]},
+ {title:"Remote work and productivity",text:"The rise of remote work has changed more than where people sit. Companies that once measured productivity by the hours spent in the office now have to focus on results. Some managers welcomed this change, arguing that it rewards efficiency rather than simple presence. Others, though, worry that employees working alone miss out on spontaneous conversations where new ideas often begin.\n\nIn a survey of one thousand employees, 70 per cent said they prefer flexible schedules, but nearly half also admitted that they sometimes struggle to switch off after work. Experts suggest that the solution is not to abandon remote work but to set clear boundaries.",
+  qs:[
+   {lv:"B2",q:"What is the main idea of the text?",o:["Remote work is always better than office work.","Remote work changes how productivity is judged and brings both benefits and problems.","Managers do not trust employees who work from home.","Most employees want to return to the office."],a:1},
+   {lv:"B2",q:"Why do some managers welcome remote work?",o:["It reduces office costs.","It rewards efficiency, not just presence.","It increases the number of conversations.","It gives them more free time."],a:1},
+   {lv:"B2",q:"What does \"switch off\" mean in the second paragraph?",o:["Turn off the computer","Stop thinking about work","Leave the company","Work more slowly"],a:1},
+   {lv:"B2",q:"What do experts suggest?",o:["Stop remote work","Work longer hours","Set clear boundaries","Avoid flexible schedules"],a:2}]}
+];
+
+const WRITING = [
+ {title:"Task 1: Email to a friend",lv:"A2-B1",min:50,max:80,
+  prompt:"Write an email to a friend. Invite your friend to your birthday party. Say when and where the party is and what you will do. (50 to 80 words)",
+  checks:["I wrote at least 50 words.","I started with a greeting (Hi / Dear...) and ended the email (See you soon / Best wishes...).","I said when the party is (day and time).","I said where the party is.","I said what we will do at the party.","I checked my spelling and verb forms."]},
+ {title:"Task 2: Opinion paragraph",lv:"B1-B2",min:100,max:150,
+  prompt:"Some people think students should wear a uniform at school. Others think students should wear their own clothes. What is your opinion? Give reasons and examples. (100 to 150 words)",
+  checks:["I wrote at least 100 words.","I gave my opinion clearly.","I gave at least two reasons.","I gave at least one example.","I used linking words (because, however, for example, in addition).","I checked my grammar, spelling and punctuation."]}
+];
+
+/* ============ BUILD THE PAGE ============ */
+const ITEMS = []; let QN = 0;
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+function mkQ(skill,q){
+  QN++; const id="q"+QN;
+  ITEMS.push({id,n:QN,skill,lv:q.lv,a:q.a});
+  return `<div class="q"><p class="qtext"><span class="num">${QN}</span>${esc(q.q)}</p>`+
+   q.o.map((t,i)=>`<label class="opt"><input type="radio" name="${id}" value="${i}"><span>${"ABCD"[i]}</span><div>${esc(t)}</div></label>`).join("")+`</div>`;
+}
+
+(function build(){
+  document.getElementById("maxplays").textContent = MAX_PLAYS;
+  let h = `<div class="card"><span class="sec-tag">Part 1</span><h2>Listening</h2><p class="sub">Press Play and listen. You can listen ${MAX_PLAYS} times to each audio. Then answer the questions.</p>`;
+  LISTENING.forEach((c,i)=>{
+    h += `<h3>Audio ${i+1}</h3><div class="player"><button type="button" class="btn play" data-i="${i}">&#9654; Play audio</button><span class="left" id="left${i}">Plays left: ${MAX_PLAYS}</span><span class="aerr" id="aerr${i}" hidden>Audio file not found: ${AUDIO_FILES[i]} (save it in the same folder as this page).</span><audio preload="auto" id="aud${i}" src="${AUDIO_FILES[i]}"></audio></div>`;
+    h += c.qs.map(q=>mkQ("listening",q)).join("");
+  });
+  h += `</div>`;
+  document.getElementById("listening").innerHTML = h;
+
+  let r = `<div class="card"><span class="sec-tag">Part 2</span><h2>Reading</h2><p class="sub">${BLANKS.intro}</p>`;
+  r += BLANKS.qs.map(q=>mkQ("reading",q)).join("") + `</div>`;
+  PASSAGES.forEach((p,i)=>{
+    r += `<div class="card"><span class="sec-tag">Reading ${i+1}</span><h2>Read the text and answer the questions</h2><div class="passage"><h4>${esc(p.title)}</h4><div style="white-space:pre-line">${esc(p.text)}</div></div>`;
+    r += p.qs.map(q=>mkQ("reading",q)).join("") + `</div>`;
+  });
+  document.getElementById("reading").innerHTML = r;
+
+  let w = `<div class="card"><span class="sec-tag">Part 3</span><h2>Writing</h2><p class="sub">Write your answers in the boxes. Use your own words.</p>`;
+  WRITING.forEach((t,i)=>{
+    w += `<h3>${esc(t.title)}</h3><p>${esc(t.prompt)}</p><textarea id="w${i}" placeholder="Write here..."></textarea><div class="wc" id="wc${i}">0 words</div>`+
+         `<p class="small" style="margin:10px 0 2px"><strong>Self-check:</strong> tick each box when you have done it.</p>`+
+         t.checks.map((c,j)=>`<label class="chk"><input type="checkbox" class="sc${i}"> ${esc(c)}</label>`).join("");
+  });
+  w += `</div>`;
+  document.getElementById("writing").innerHTML = w;
+})();
+
+const words = s => (s.trim().match(/\S+/g)||[]).length;
+WRITING.forEach((t,i)=>{
+  const ta=document.getElementById("w"+i), wc=document.getElementById("wc"+i);
+  ta.addEventListener("input",()=>{const n=words(ta.value);wc.textContent=n+" words (target "+t.min+" to "+t.max+")";wc.style.color=(n>=t.min)?"var(--good)":"var(--muted)";});
+});
+
+/* ============ AUDIO PLAYERS ============ */
+const left = LISTENING.map(()=>MAX_PLAYS);
+document.querySelectorAll(".play").forEach(b=>{
+  const i=+b.dataset.i, a=document.getElementById("aud"+i), err=document.getElementById("aerr"+i), lab=document.getElementById("left"+i);
+  a.addEventListener("ended",()=>{b.disabled=left[i]<=0;b.innerHTML=left[i]>0?"&#9654; Play again":"No plays left";});
+  b.addEventListener("click",()=>{
+    if(left[i]<=0||!a.paused) return;
+    a.currentTime=0; b.disabled=true; err.hidden=true;
+    const p=a.play();
+    const fail=()=>{err.hidden=false;b.disabled=left[i]<=0;};
+    if(p&&p.then){p.then(()=>{left[i]--;lab.textContent="Plays left: "+left[i];b.textContent="Playing...";}).catch(fail);}
+    else{left[i]--;lab.textContent="Plays left: "+left[i];}
+  });
+  a.addEventListener("error",()=>{err.hidden=false;b.disabled=false;});
+});
+
+/* ============ PROGRESS ============ */
+function answered(){return ITEMS.filter(x=>document.querySelector(`input[name="${x.id}"]:checked`)).length;}
+function prog(){const n=answered();document.getElementById("plabel").textContent="Answered "+n+" of "+ITEMS.length;document.getElementById("pbar").style.width=(100*n/ITEMS.length)+"%";}
+document.addEventListener("change",prog);
+
+/* ============ SCORING ============ */
+const LEVELS=["Below A2","A2","B1","B2"];
+function scoreSkill(skill){
+  const its=ITEMS.filter(x=>x.skill===skill); let c=0; const wrong=[]; const by={A2:[0,0],B1:[0,0],B2:[0,0]};
+  its.forEach(x=>{const s=document.querySelector(`input[name="${x.id}"]:checked`);const ok=s&&+s.value===x.a;by[x.lv][1]++;if(ok){c++;by[x.lv][0]++;}else wrong.push(x.n);});
+  return {c,t:its.length,pct:Math.round(100*c/its.length),wrong,by};
+}
+function estLevel(by){const r=l=>by[l][1]?by[l][0]/by[l][1]:0;
+  if(r("B2")>=.6&&r("B1")>=.6) return "B2";
+  if(r("B1")>=.6&&r("A2")>=.6) return "B1";
+  if(r("A2")>=.5) return "A2";
+  return "Below A2";}
+function band(p){return p>=75?{t:"Strong",c:"t-good",v:"var(--good)"}:p>=50?{t:"Needs some practice",c:"t-warn",v:"var(--warn)"}:{t:"Work more on this skill",c:"t-bad",v:"var(--bad)"};}
+
+const TIPS={
+ listening:["Listen to short dialogues, podcasts or videos every day. Listen first for the general idea, then again for details.","Pay attention to numbers, times, dates and reasons (because, so, but).","After listening, say or write 3 things you understood."],
+ reading:["Read one short article or story every day and underline words you do not know.","Practise finding the main idea first, then the details.","Guess the meaning of new words from the context before using a dictionary.","Review grammar words that connect ideas (since, for, despite, however) and verb tenses."],
+ writing:["Write 80 to 100 words every day (a diary, an email or an opinion).","Plan before you write: introduction, two reasons or ideas with examples, conclusion.","Learn linking words (because, however, for example, in addition) and use them.","Read your text again to check verb tenses, spelling and punctuation."]
+};
+
+/* ============ RESULTS ============ */
+let teacherVals={}, saved=null;
+
+function writingScores(){
+  let tot=0,ok=0;
+  WRITING.forEach((t,i)=>{const bx=[...document.querySelectorAll(".sc"+i)];tot+=bx.length;ok+=bx.filter(b=>b.checked).length;});
+  const self=Math.round(100*ok/tot);
+  const keys=["tc","gr","vo","or"]; const vals=keys.map(k=>teacherVals[k]);
+  const filled=vals.every(v=>v!==undefined&&v!==""&&!isNaN(v));
+  const tsum=filled?vals.reduce((a,b)=>a+Number(b),0):null;
+  return {ok,tot,self,filled,tsum,tpct:filled?Math.round(100*tsum/20):null};
+}
+
+function renderResults(){
+  const L=saved.L,R=saved.R,W=writingScores();
+  const name=saved.name||"Student";
+  const lvL=estLevel(L.by), lvR=estLevel(R.by);
+  const overall=LEVELS[Math.min(LEVELS.indexOf(lvL),LEVELS.indexOf(lvR))];
+  const wPct=W.filled?W.tpct:W.self;
+  const skills=[{k:"listening",n:"Listening",p:L.pct},{k:"reading",n:"Reading",p:R.pct},{k:"writing",n:"Writing",p:wPct}];
+  const weak=skills.filter(s=>s.p<75).sort((a,b)=>a.p-b.p);
+
+  let h=`<div class="card"><span class="sec-tag">Your results</span><h2>${esc(name)}, here is your feedback</h2><p class="sub">${new Date().toLocaleDateString()}</p>`;
+  h+=`<div class="focus"><strong>Estimated level (Listening + Reading): ${overall}</strong><br><span class="small">This is only an estimate. Your teacher will confirm your level after checking your writing.</span></div>`;
+  if(weak.length){
+    h+=`<div class="focus"><strong>Skills to work on more:</strong> ${weak.map((s,i)=>(i===0?"<u>":"")+s.n+(i===0?"</u> (top priority)":"")).join(", ")}.</div>`;
+  } else {
+    h+=`<div class="focus"><strong>Great work!</strong> All three skills are strong. Keep practising to stay at this level.</div>`;
+  }
+
+  const mk=(s,extra)=>{const b=band(s.p);return `<div class="skill"><h3><span>${s.n}</span><span class="tag ${b.c}">${b.t}</span></h3><div><strong>${s.p}%</strong>${extra.score||""}</div><div class="meter"><i style="width:${s.p}%;background:${b.v}"></i></div>${extra.body||""}`+
+     (s.p<75?`<strong>How to improve:</strong><ul class="tips">${TIPS[s.k].map(t=>`<li>${t}</li>`).join("")}</ul>`:`<p class="small">Keep practising to stay strong in ${s.n.toLowerCase()}.</p>`)+`</div>`;};
+
+  h+=mk(skills[0],{score:` &nbsp;(${L.c} of ${L.t} correct)`,body:`<p class="small">Estimated listening level: <strong>${lvL}</strong>${L.wrong.length?" &middot; Review questions: "+L.wrong.join(", "):""}</p>`});
+  h+=mk(skills[1],{score:` &nbsp;(${R.c} of ${R.t} correct)`,body:`<p class="small">Estimated reading level: <strong>${lvR}</strong>${R.wrong.length?" &middot; Review questions: "+R.wrong.join(", "):""}</p>`});
+  h+=mk(skills[2],{score:W.filled?` &nbsp;(teacher score ${W.tsum} of 20)`:` &nbsp;(self-check ${W.ok} of ${W.tot})`,
+     body:`<p class="small">${W.filled?`Self-check: ${W.ok} of ${W.tot} items ticked. This score is based on your teacher's marks.`:`This score is based on your own self-check. It will be updated when your teacher scores your writing.`}</p>`});
+
+  h+=`<details class="noprint"><summary>Teacher use only: score the writing</summary>
+   <p class="small">Score each criterion from 0 (very weak) to 5 (excellent) for both tasks together, then press Update.</p>
+   <div class="grid4">
+    <div><label>Task completion</label><input type="number" min="0" max="5" id="tc" value="${teacherVals.tc??""}"></div>
+    <div><label>Grammar accuracy</label><input type="number" min="0" max="5" id="gr" value="${teacherVals.gr??""}"></div>
+    <div><label>Vocabulary</label><input type="number" min="0" max="5" id="vo" value="${teacherVals.vo??""}"></div>
+    <div><label>Organisation and linking</label><input type="number" min="0" max="5" id="or" value="${teacherVals.or??""}"></div>
+   </div>
+   <button class="btn" type="button" id="updW">Update writing feedback</button>
+   <p class="small">Guide: 15 to 20 = strong &middot; 10 to 14 = needs some practice &middot; 0 to 9 = work more.</p></details>`;
+
+  h+=`<details><summary>Show my writing</summary>${WRITING.map((t,i)=>`<h3>${esc(t.title)} (${saved.words[i]} words)</h3><div class="writing-show">${esc(saved.texts[i])||"(no answer)"}</div>`).join("")}</details>`;
+  h+=`<div class="noprint" style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" onclick="window.print()">Print or save as PDF</button><button class="btn ghost" type="button" onclick="location.reload()">Start again</button></div></div>`;
+
+  const el=document.getElementById("results"); el.innerHTML=h;
+  const u=document.getElementById("updW");
+  if(u) u.addEventListener("click",()=>{["tc","gr","vo","or"].forEach(k=>{const v=document.getElementById(k).value;teacherVals[k]=v===""?undefined:Math.max(0,Math.min(5,Number(v)));});renderResults();const d=document.querySelector("#results details");if(d)d.open=true;});
+}
+
+document.getElementById("submitBtn").addEventListener("click",()=>{
+  const n=answered(), miss=ITEMS.length-n;
+  const empty=WRITING.filter((t,i)=>words(document.getElementById("w"+i).value)<10).length;
+  let msg="";
+  if(miss) msg+=miss+" question(s) are not answered. ";
+  if(empty) msg+=empty+" writing task(s) are empty or very short. ";
+  if(msg && !confirm(msg+"Do you want to finish anyway?")) return;
+  saved={name:document.getElementById("sname").value.trim(),L:scoreSkill("listening"),R:scoreSkill("reading"),
+    texts:WRITING.map((t,i)=>document.getElementById("w"+i).value),words:WRITING.map((t,i)=>words(document.getElementById("w"+i).value))};
+  document.getElementById("test").style.display="none";
+  document.getElementById("results").style.display="block";
+  renderResults(); window.scrollTo(0,0);
+});
+</script>
+</body>
+</html>
